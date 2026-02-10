@@ -4,6 +4,11 @@
 	@apply bg-blue-500 text-white p-2 rounded-md; 
 }
 
+#btn-favorite {
+	@apply hover:animate-pulse; 
+}
+
 .disabled {
 	@apply bg-gray-500 text-gray-400
 }
+

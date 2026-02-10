@@ -1,0 +1,30 @@
+---
+
+const link = [
+	{ name: "Listado", url: "/"},
+	{ name: "Paginación", url: "/pokemons/1"},
+	{ name: "Favoritos", url: "/favorites"}
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="bg-slate-800">
+    <div class="container flex items-center justify-center p-6 mx-auto text-gray-300">
+		{ 
+			link.map( ({ name, url }) => (
+				<div>
+					<a href={ url } class="text-gray-200 mx-1.5 sm:mx-6">{ name }</a>
+					{
+						currentPath === url ? (
+							<div class="border-b-2 border-blue-500 mx-4" transition:name="menu-line"></div>
+
+						) : (
+							<div class="border-b-2 border-transparent"></div>
+						)
+					}
+				</div>
+			))
+		}
+    </div>
+</nav>

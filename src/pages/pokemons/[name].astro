@@ -1,9 +1,11 @@
 ---
 import type { GetStaticPaths } from "astro";
 import type { PokemonListResponse } from "../../interfaces/pokemon-list.response";
+import { Icon } from "astro-icon/components"
 
 import MainLayout from "@layouts/MainLayout.astro";
 import PokemonCard from "@components/PokemonCard.astro";
+import Title from "src/shared/Title.astro";
 
 export const getStaticPaths = (async() => {
 
@@ -30,9 +32,17 @@ const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprit
 	image={imageSrc}
 >
 	<section class="mt-10 mx-10 flex flex-col justify-items-center items-center">
-		<div class="justify-items-center">
-			<a href="/" class="hover:underline text-violet-500">Regresar</a>
-			<h1 class="text-5xl capitalize">{name}</h1>
+		<div class="flex flex-row">
+
+			<div>
+				<button onclick="history.back()" class="hover:underline text-blue-500 text-center cursor-pointer">Regresar</button>
+				<Title>{name}</Title>
+			</div>
+
+			<button id="btn-favorite" class="ml-4 cursor-pointer" data-name={ name } data-id={ id }>
+				<Icon name="heart-outline" size={45} />
+				<Icon class="hidden" name="heart-full" size={45} />
+			</button>
 		</div>
 
 		<PokemonCard name={name} url={url} isBig />
@@ -42,5 +52,28 @@ const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprit
 			Your browser does not support the audio element.
 		</audio>
 	</section>
+
+	<script>
+		interface FavoritePokemon {
+			name: string;
+			id: number;
+		}
+
+		const handlePageLoad = () => {
+			const btnFavorite = document.querySelector("#btn-favorite") as HTMLButtonElement;
+	
+			if (!btnFavorite) return;
+	
+			const name = btnFavorite.dataset.name;
+			const id = btnFavorite.dataset.id;
+			
+			btnFavorite.addEventListener("click", () => {
+				console.log({ name, id });
+			});
+		}
+
+		document.addEventListener("astro:page-load", handlePageLoad);
+
+	</script>
 
 </MainLayout>
